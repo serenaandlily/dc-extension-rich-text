@@ -50,7 +50,7 @@ jobs:
           git rm -rq --ignore-unmatch dev
           cp -r "$build" dev
           git add -A
-          if git diff --cached --name-only | grep -v "^dev/"; then
+          if git diff --cached --name-only --no-renames | grep -v "^dev/"; then
             echo "::error::Only /dev/ may change"
             exit 1
           fi

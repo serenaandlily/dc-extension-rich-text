@@ -50,7 +50,7 @@ One GitHub Pages site holds both versions, and each deploys on push:
 | `main` | `https://serenaandlily.github.io/dc-extension-rich-text/` | Production, and dev schemas not testing a change |
 | `develop` | `https://serenaandlily.github.io/dc-extension-rich-text/dev/` | Dev schemas testing a change |
 
-To release, merge a PR into `main`. When a schema moves to production, remove `/dev/` from its `ui:extension` URL.
+To release, merge a PR into `main` and check that its deploy finished: a push to `develop` at the same moment can cancel it while it waits. When a schema moves to production, remove `/dev/` from its `ui:extension` URL.
 
 ## Keeping your fork updated with remotes
 

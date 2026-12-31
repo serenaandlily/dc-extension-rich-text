@@ -140,14 +140,10 @@ export function setMarkGroupClass(
   groupClassNames: string[]
 ): (state: any, dispatch: any) => void {
   const mergeClass = (marks: any[]): any => {
-    const mark = markType.isInSet(marks);
-    const kept = getClassNames(mark).filter(
+    const kept = getClassNames(markType.isInSet(marks)).filter(
       name => groupClassNames.indexOf(name) === -1
     );
-    return markType.create({
-      ...(mark && mark.attrs),
-      class: [...kept, className].join(" ")
-    });
+    return markType.create({ class: [...kept, className].join(" ") });
   };
 
   return (state: any, dispatch: any): boolean => {

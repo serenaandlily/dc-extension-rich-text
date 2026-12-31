@@ -602,6 +602,13 @@ To enable this feature:
 }
 ```
 
+Text takes one style at a time. To combine styles, such as a font and a size, give each style a `group`. A style then replaces only the styles of its own group. With a `group`, `className` must be a single class:
+
+```json
+{ "className": "font-serif", "label": "Serif", "group": "font" },
+{ "className": "size-24", "label": "24px", "group": "size" }
+```
+
 4. Within `params`, add your inline styles to the toolbar. Each style must be defined in the `toolNames` array, prefixed with `inline_styles_classname_` and ending with each style's `className` property.
 
 ```json

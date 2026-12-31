@@ -1,0 +1,58 @@
+name: Deploy dev RTE to GitHub Pages
+
+# Publishes develop to /dev/ of the site. main publishes the production editor to the root.
+on:
+  push:
+    branches: [ develop ]
+
+permissions:
+  contents: write
+
+# Shared with the production deploy, so the two never write at the same time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy-extension:
+    name: Build & Deploy Dev Rich Text Extension
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 16
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build packages
+        env:
+          CI: false
+        run: yarn build
+
+      - name: Configure git user
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+      - name: Publish to /dev/
+        run: |
+          git fetch --depth 1 origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" FETCH_HEAD
+          build="$PWD/packages/extension/build"
+          cd "$RUNNER_TEMP/site"
+          git rm -rq --ignore-unmatch dev
+          cp -r "$build" dev
+          git add -A
+          if git diff --cached --name-only | grep -v "^dev/"; then
+            echo "::error::Only /dev/ may change"
+            exit 1
+          fi
+          git diff --cached --quiet || git commit -qm "Deploy dev $GITHUB_SHA"
+          git push origin HEAD:gh-pages

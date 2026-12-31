@@ -41,6 +41,17 @@ It will typically result in a URL like this: `https://<username>.github.io/dc-ex
 
 You can use this URL directly as an extension from DC. You will only have to do this once - all future publishes should update the version at this URL automatically!
 
+## Serena & Lily: production and dev
+
+One GitHub Pages site holds both versions, and each deploys on push:
+
+| Branch | URL | Used by |
+| --- | --- | --- |
+| `main` | `https://serenaandlily.github.io/dc-extension-rich-text/` | Production, and dev schemas not testing a change |
+| `develop` | `https://serenaandlily.github.io/dc-extension-rich-text/dev/` | Dev schemas testing a change |
+
+To release, merge a PR into `main`. When a schema moves to production, remove `/dev/` from its `ui:extension` URL.
+
 ## Keeping your fork updated with remotes
 
 When you fork a GitHub project, you actually create a copy of the repository at the time it is forked. You won't get any updates to the base repository automatically, you need to pull them in yourself.

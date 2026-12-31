@@ -27,6 +27,7 @@ export function inlineStyleGroupTool(schema: any, className: string, classLabel:
     const mark = schema.marks.inline_styles;
     return {
         ...inlineStyleClassNameTool(schema, className, classLabel),
+        keepsFormatting: true,
         apply: setMarkGroupClass(mark, className, groupClassNames),
         isActive: (state: any) =>
             isFilteredMarkActive(state, mark, (m) => m.type === mark && getClassNames(m).indexOf(className) !== -1),

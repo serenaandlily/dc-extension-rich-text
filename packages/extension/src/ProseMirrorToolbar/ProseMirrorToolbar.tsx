@@ -173,7 +173,7 @@ const ProseMirrorToolbar: React.SFC<ProseMirrorToolbarProps> = (
             return;
           }
 
-          if (areInlineStyles && areInlineStyles.length) {
+          if (!tool.keepsFormatting && areInlineStyles && areInlineStyles.length) {
             const clearFormatting = toolbarState.tools.find(
               (x) => x.name === "clear_formatting"
             );

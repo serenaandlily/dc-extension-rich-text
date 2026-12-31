@@ -7,6 +7,9 @@ export interface ProseMirrorTool {
   displayLabel?: React.ReactElement;
   displayIcon?: React.ReactElement;
 
+  // Skips the clear_formatting the toolbar runs before a tool when an inline style is active.
+  keepsFormatting?: boolean;
+
   isVisible?(
     state: any,
     richTextEditorContext: RichTextEditorContextProps

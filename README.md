@@ -602,7 +602,7 @@ To enable this feature:
 }
 ```
 
-Text takes one style at a time. To combine styles, such as a font and a size, give each style a `group`. A style then replaces only the styles of its own group:
+Text takes one style at a time. To combine styles, such as a font and a size, give each style a `group`. A style then replaces only the styles of its own group. With a `group`, `className` must be a single class:
 
 ```json
 { "className": "font-serif", "label": "Serif", "group": "font" },

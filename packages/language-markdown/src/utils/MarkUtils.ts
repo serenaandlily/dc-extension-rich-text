@@ -128,3 +128,49 @@ export function setMarkAttributes(
     return true;
   };
 }
+
+export function getClassNames(mark: any): string[] {
+  return ((mark && mark.attrs.class) || "").split(/\s+/).filter(Boolean);
+}
+
+// Adds a class to the selection, replacing only the classes of its own group.
+export function setMarkGroupClass(
+  markType: any,
+  className: string,
+  groupClassNames: string[]
+): (state: any, dispatch: any) => void {
+  const mergeClass = (marks: any[]): any => {
+    const kept = getClassNames(markType.isInSet(marks)).filter(
+      name => groupClassNames.indexOf(name) === -1
+    );
+    return markType.create({ class: [...kept, className].join(" ") });
+  };
+
+  return (state: any, dispatch: any): boolean => {
+    const { $cursor, ranges } = state.selection;
+    const tr = state.tr;
+
+    if ($cursor) {
+      tr.addStoredMark(mergeClass(state.storedMarks || $cursor.marks()));
+    } else {
+      // Merged piece by piece, so text with several styles keeps each of them.
+      for (const { $from, $to } of ranges) {
+        state.doc.nodesBetween($from.pos, $to.pos, (node: any, pos: number) => {
+          if (node.isInline) {
+            tr.addMark(
+              Math.max(pos, $from.pos),
+              Math.min(pos + node.nodeSize, $to.pos),
+              mergeClass(node.marks)
+            );
+          }
+        });
+      }
+      tr.scrollIntoView();
+    }
+
+    if (dispatch) {
+      dispatch(tr);
+    }
+    return true;
+  };
+}
